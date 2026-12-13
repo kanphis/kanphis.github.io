@@ -58,6 +58,14 @@
     }
 
     buttons.forEach((button) => {
-        button.addEventListener("click", () => apply(button.dataset.lang, true));
+        button.addEventListener("click", () => {
+            const lang = button.dataset.lang;
+            // a soft crossfade instead of an instant text swap where supported
+            if (document.startViewTransition) {
+                document.startViewTransition(() => apply(lang, true));
+            } else {
+                apply(lang, true);
+            }
+        });
     });
 })();

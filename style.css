@@ -59,6 +59,19 @@ body {
     body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 }
 
+/* --- view transitions -------------------------------------------------- */
+
+/* Cross-document: a soft crossfade when moving between the pages
+   (Chrome/Edge 126+, Safari 18.2+, Firefox 162+; ignored elsewhere) */
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 0.3s;
+}
+
 ::selection { background: var(--sun); color: var(--on-accent); }
 
 :focus-visible { outline: 2px solid var(--sun); outline-offset: 3px; border-radius: 4px; }
@@ -96,6 +109,8 @@ a { color: var(--text); }
 
 @media (prefers-reduced-motion: reduce) {
     .watermark img { animation: none; }
+    ::view-transition-old(root),
+    ::view-transition-new(root) { animation-duration: 0s; }
 }
 
 /* --- frame, floating language switch --------------------------------------------------- */
