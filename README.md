@@ -38,6 +38,10 @@ penguin-face-empty.svg        the same face, blank eyes without pupils (watermar
 kpuzzle-icon.svg              the app icon: light launcher colors on a rounded tile
 badge-google-play-en/ru.svg   official Google Play badges
 badge-rustore.svg             official RuStore dark button
+og-card.svg                   the Open Graph card source (1200×630)
+og-image.png                  og-card.svg rasterized with Inkscape
+robots.txt                    allow everything, point at the sitemap
+sitemap.xml                   the two public pages; 404.html is not indexed
 fonts/inter_variable.ttf      Inter variable, same TTF as the app ships
 fonts/OFL.txt                 the font's license
 .well-known/assetlinks.json   Android App Links verification
@@ -73,6 +77,12 @@ fonts/OFL.txt                 the font's license
   language is Russian.
 - Typography: Inter variable with `tnum, ss01` features and −0.02 em
   tracking on large headings, matching the KPuzzle app.
+- Search & sharing: `robots.txt` allows everything and points at
+  `sitemap.xml` (the landing and `/projects/`; the 404 page is not a
+  target). `index.html` and `/projects/` carry Open Graph / Twitter card
+  meta around `og-image.png` — a 1200×630 raster of `og-card.svg`, the
+  avatar plus the wordmark on the body gradient; edit the SVG and re-export
+  with Inkscape (export PNG at the SVG's own size) to regenerate it.
 
 ## Deploy
 
@@ -81,7 +91,7 @@ Push to `main`; Pages publishes in ~1 minute. Verify:
 ```bash
 curl -fsS https://kanphis.github.io/.well-known/assetlinks.json | python3 -m json.tool
 curl -fsSI https://kanphis.github.io/KPuzzle-web/sudoku | grep -i http/   # expect 404 status...
-curl -fsS https://kanphis.github.io/KPuzzle-web/sudoku | head -3          # ...but redirector markup
+curl -sS https://kanphis.github.io/KPuzzle-web/sudoku | head -3           # ...but redirector markup
 ```
 
 If the JSON 404s: check that `.nojekyll` was pushed and the path case is
