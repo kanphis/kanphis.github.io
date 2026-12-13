@@ -23,6 +23,7 @@
     --line: rgba(255, 255, 255, 0.16);
     --surface: rgba(255, 255, 255, 0.055);
     --sun: #FFD100;
+    --sun-pale: #FFE159;
     --coral: #FF5E4A;
     /* 90deg on purpose: a tilted gradient renders thin lines of the far
        color at the button's side edges */
@@ -109,6 +110,8 @@ a { color: var(--text); }
 
 @media (prefers-reduced-motion: reduce) {
     .watermark img { animation: none; }
+    .button .arrow { transition: none; }
+    .button.primary { transition: none; }
     ::view-transition-old(root),
     ::view-transition-new(root) { animation-duration: 0s; }
 }
@@ -188,20 +191,29 @@ a { color: var(--text); }
     text-decoration: none;
     /* no border here: a transparent border makes WebKit bleed the far
        gradient end through the element's edges */
-    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    transition: background-color 0.15s ease;
 }
 
 .button.primary {
-    background: var(--accent);
+    /* 2×-wide canvas: rest shows its right half (sun → coral), hover the
+       left (pale → sun), so the gradient reads as sliding rightward */
+    background-image: linear-gradient(90deg, var(--sun-pale) 0%, var(--sun) 50%, var(--coral) 100%);
+    background-size: 200% 100%;
+    background-position: 100% 0;
     color: var(--on-accent);
     /* neutral shadow: a coral glow reads as a wrong-color line along the
        button's yellow side */
     box-shadow: 0 10px 28px rgba(0, 0, 40, 0.45);
+    transition: background-position 0.25s ease, background-image 0.15s ease;
 }
 
 .button.primary:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 14px 34px rgba(0, 0, 40, 0.55);
+    background-position: 0 0;
+}
+
+/* pressed: the whole button turns pale sun */
+.button.primary:active {
+    background-image: linear-gradient(90deg, var(--sun-pale), var(--sun-pale), var(--sun-pale));
 }
 
 .button.ghost {
@@ -211,6 +223,10 @@ a { color: var(--text); }
 }
 
 .button.ghost:hover { background: rgba(255, 255, 255, 0.1); }
+
+/* the arrow leans forward on hover */
+.button .arrow { display: inline-block; transition: transform 0.15s ease; }
+.button:hover .arrow { transform: translateX(3px); }
 
 .quiet {
     color: var(--muted);

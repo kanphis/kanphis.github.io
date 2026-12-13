@@ -66,7 +66,9 @@ sitemap.xml                   the two public pages; 404.html is not indexed
 - Gradient buttons carry no border, not even a transparent one: WebKit
   paints the gradient under the border-box and bleeds the far gradient end
   through the element's edges. The ghost buttons draw their outline with an
-  inset box-shadow instead.
+  inset box-shadow instead. The primary button's hover slides the sweep
+  rightward — the gradient sits on a 2×-wide canvas and `background-position`
+  moves its window — and the press turns it flat pale sun.
 - `kpuzzle-icon.svg` renders the app icon the way the light launcher does:
   the `ic_launcher_background` light literal (#DEE1FF, the light
   primaryContainer) behind the foreground glyph in its light literals.

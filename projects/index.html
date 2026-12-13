@@ -36,13 +36,17 @@
             letter-spacing: -0.02em;
             line-height: 1.15;
         }
+        /* a single card does not need the 64rem column */
+        .frame { max-width: 48rem; }
         .card {
             background: var(--surface);
             border: 1px solid var(--line);
             border-radius: 20px;
             padding: 1.6rem 1.75rem;
             margin-top: 1.5rem;
+            transition: border-color 0.15s ease;
         }
+        .card:not(.soon):hover { border-color: rgba(255, 255, 255, 0.28); }
         .kp-head {
             display: flex;
             align-items: center;
