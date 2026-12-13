@@ -42,8 +42,6 @@ og-card.svg                   the Open Graph card source (1200×630)
 og-image.png                  og-card.svg rasterized with Inkscape
 robots.txt                    allow everything, point at the sitemap
 sitemap.xml                   the two public pages; 404.html is not indexed
-fonts/inter_variable.ttf      Inter variable, same TTF as the app ships
-fonts/OFL.txt                 the font's license
 .well-known/assetlinks.json   Android App Links verification
 ```
 
@@ -76,7 +74,10 @@ fonts/OFL.txt                 the font's license
   SVGs and the RuStore dark button). RuStore is shown only when the page
   language is Russian.
 - Typography: Inter variable with `tnum, ss01` features and −0.02 em
-  tracking on large headings, matching the KPuzzle app.
+  tracking on large headings, matching the KPuzzle app. The font loads
+  from rsms.me (`inter.css` linked before `style.css`): the variable
+  face where supported, static Inter weights otherwise — no font files
+  live in this repo anymore.
 - Search & sharing: `robots.txt` allows everything and points at
   `sitemap.xml` (the landing and `/projects/`; the 404 page is not a
   target). `index.html` and `/projects/` carry Open Graph / Twitter card
